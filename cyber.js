@@ -37,7 +37,7 @@
     av.parentNode.insertBefore(win,av); win.appendChild(av);
     var beam=document.createElement('div'); beam.className='scanbeam'; win.appendChild(beam);
     var sb=document.createElement('div'); sb.className='statusbar';
-    sb.innerHTML='<span>status: <em>building</em></span><b>Anatomia 3D</b>';
+    //sb.innerHTML='<span>status: <em>building</em></span><b>Anatomia 3D</b>';
     win.appendChild(sb); if(badge) badge.remove();
   }
 

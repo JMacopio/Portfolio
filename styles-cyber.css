@@ -19,7 +19,7 @@ body{ background:var(--bg); }
 html[data-theme="light"] #rain{ opacity:.18; }
 section,header,footer,nav{ position:relative; z-index:1; }
 .navbar{ z-index:100; }
-#skills,#experience,#certifications,#contact{ background:color-mix(in srgb,var(--bg) 70%,transparent) !important; }
+#skills,#experience,#certifications,#seminars,#contact{ background:color-mix(in srgb,var(--bg) 70%,transparent) !important; }
 .hero-bg{ background:radial-gradient(ellipse 60% 50% at 80% 30%, var(--accent-soft), transparent 65%); }
 .hero-bg::before{ opacity:.25; }
 .orb,.scan-figure,.scroll-cue{ display:none !important; }
@@ -53,7 +53,7 @@ html[data-theme="light"] body::after{ display:none; }
 .badge,.tech-pill{ font-size:11.5px; border-radius:4px; background:var(--accent-soft); border-color:var(--border); }
 
 /* every card becomes a little terminal window */
-.stat-card,.skill-card,.project-card,.tl-card,.cert-card,.service-card{
+.stat-card,.skill-card,.project-card,.tl-card,.cert-card,.service-card,.seminar-card{
   background:color-mix(in srgb,var(--surface) 88%,transparent); border:1px solid var(--border); border-radius:var(--radius-md);
   position:relative; transition:border-color .2s, box-shadow .2s, transform .2s;
 }
@@ -61,8 +61,8 @@ html[data-theme="light"] body::after{ display:none; }
   border-bottom:1px solid var(--border); border-radius:8px 8px 0 0; background:
   radial-gradient(circle at 14px 11px,#ff5f56 3.5px,transparent 4px), radial-gradient(circle at 28px 11px,#ffbd2e 3.5px,transparent 4px),
   radial-gradient(circle at 42px 11px,#27c93f 3.5px,transparent 4px), var(--surface-2); }
-.skill-card:hover,.project-card:hover,.cert-card:hover,.service-card:hover,.stat-card:hover{ border-color:var(--accent); box-shadow:0 0 30px -12px var(--accent-glow); transform:none; }
-.skill-icon,.cert-icon,.service-icon,.contact-info-icon{ background:var(--accent-soft); color:var(--accent); border:1px solid var(--border); border-radius:6px; }
+.skill-card:hover,.seminar-card:hover,.project-card:hover,.cert-card:hover,.service-card:hover,.stat-card:hover{ border-color:var(--accent); box-shadow:0 0 30px -12px var(--accent-glow); transform:none; }
+.skill-icon,.seminar-icon,.cert-icon,.service-icon,.contact-info-icon{ background:var(--accent-soft); color:var(--accent); border:1px solid var(--border); border-radius:6px; }
 .project-media{ background:
   linear-gradient(var(--accent-soft) 1px,transparent 1px) 0 0/100% 24px, linear-gradient(90deg,var(--accent-soft) 1px,transparent 1px) 0 0/24px 100%, var(--surface-2); }
 .project-media svg{ color:var(--accent); opacity:.8; }
@@ -120,3 +120,14 @@ html.intro-on body{ overflow:hidden; }
 }
 /* For a full-bleed screenshot instead of a logo, add class="project-img cover" */
 .project-media .project-img.cover{ object-fit:cover; padding:0; }
+/* ===== Seminars ===== */
+.seminar-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.seminar-card{ padding:24px; display:flex; flex-direction:column; gap:8px; }
+.seminar-icon{ width:40px; height:40px; display:flex; align-items:center; justify-content:center; margin-bottom:6px; }
+.seminar-icon svg{ width:20px; height:20px; }
+.seminar-date{ font-family:var(--font-mono); font-size:12px; color:var(--text-faint); }
+.seminar-title{ font-family:var(--font-display); font-weight:600; font-size:16px; letter-spacing:-.02em; }
+.seminar-org{ font-family:var(--font-mono); font-size:13px; color:var(--accent-2); }
+.seminar-desc{ margin:0; color:var(--text-dim); font-size:14px; flex:1; }
+@media (max-width:900px){ .seminar-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:560px){ .seminar-grid{ grid-template-columns:1fr; } }

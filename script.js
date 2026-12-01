@@ -253,4 +253,37 @@
       closeCertModal();
     }
   });
+
+  /* ---------------- Generic "See More" for card grids (certificates, seminars) --------------- */
+  function setupSeeMore(gridId, btnId, textId, limit){
+    const grid = document.getElementById(gridId);
+    const btn = document.getElementById(btnId);
+    const label = document.getElementById(textId);
+    if (!grid || !btn || !label) return;
+    const cards = Array.prototype.slice.call(grid.children).filter(function(c){ return c.nodeType === 1; });
+    if (cards.length <= limit){ btn.parentNode.style.display = 'none'; return; }
+    let expanded = false;
+    function render(){
+      cards.forEach(function(card, i){
+        if (!expanded && i >= limit){ card.style.display = 'none'; return; }
+        const wasHidden = card.style.display === 'none';
+        card.style.display = '';
+        if (wasHidden && !card.classList.contains('in')){
+          requestAnimationFrame(function(){ requestAnimationFrame(function(){ card.classList.add('in'); }); });
+        }
+      });
+      btn.classList.toggle('expanded', expanded);
+      label.textContent = expanded ? 'Show Less' : 'See More';
+    }
+    btn.addEventListener('click', function(){
+      expanded = !expanded;
+      render();
+      //if (!expanded) grid.scrollIntoView({ behavior: 'smooth', block: 'start' }); -it will scroll to top when closing the see more section
+    });
+    render();
+  }
+  setupSeeMore('certGrid', 'certSeeMoreBtn', 'certSeeMoreText', 3);
+  setupSeeMore('seminarGrid', 'seminarSeeMoreBtn', 'seminarSeeMoreText', 3);
+
+
 })();
